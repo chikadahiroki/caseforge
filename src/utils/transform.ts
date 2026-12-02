@@ -36,18 +36,31 @@ export function transformObject<T>(
 	const result = {} as Record<string, unknown>;
 
 	for (const [key, value] of Object.entries(object)) {
-		const newKey = transformKey(key);
-
-		if (isBuiltIn(value)) {
-			result[newKey] = value;
-		} else if (isArray(value)) {
-			result[newKey] = value.map((item) => convertInput(item, transformKey));
-		} else if (isObject(value)) {
-			result[newKey] = transformObject(value, transformKey);
-		} else {
-			result[newKey] = value;
-		}
+		result[transformKey(key)] = transformValue(value, transformKey);
 	}
 
 	return result as T;
+}
+
+/**
+ * Transforms keys of objects nested in a value, leaving primitives as-is.
+ * @param value - The value to transform.
+ * @param transformKey - Function to transform each key.
+ * @returns The transformed value.
+ */
+function transformValue(
+	value: unknown,
+	transformKey: (key: string) => string,
+): unknown {
+	if (isBuiltIn(value)) {
+		return value;
+	}
+	if (isArray(value)) {
+		return value.map((item) => transformValue(item, transformKey));
+	}
+	if (isObject(value)) {
+		return transformObject(value, transformKey);
+	}
+
+	return value;
 }

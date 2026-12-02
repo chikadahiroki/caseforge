@@ -54,6 +54,14 @@ describe("toCamelCase", () => {
 			const result = toCamelCase(input);
 			expect(result).toEqual([{ userName: "John" }, { userName: "Jane" }]);
 		});
+
+		it("preserves string values in arrays", () => {
+			const input = { redirect_uris: ["https://example.com/callback"] };
+			const result = toCamelCase(input);
+			expect(result).toEqual({
+				redirectUris: ["https://example.com/callback"],
+			});
+		});
 	});
 
 	it("returns non-string and non-object values as-is", () => {

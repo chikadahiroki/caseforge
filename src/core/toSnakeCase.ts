@@ -1,5 +1,9 @@
-import { type JoinSnake, type SplitWords, splitWords } from "@/utils/tokenizer";
-import { convertInput } from "@/utils/transform";
+import {
+	type JoinSnake,
+	type SplitWords,
+	splitWords,
+} from "../utils/tokenizer";
+import { convertInput } from "../utils/transform";
 
 /**
  * Converts a string to snake_case format at the type level.

@@ -1,5 +1,9 @@
-import { type JoinKebab, type SplitWords, splitWords } from "@/utils/tokenizer";
-import { convertInput } from "@/utils/transform";
+import {
+	type JoinKebab,
+	type SplitWords,
+	splitWords,
+} from "../utils/tokenizer";
+import { convertInput } from "../utils/transform";
 
 /**
  * Converts a string to kebab-case format at the type level.

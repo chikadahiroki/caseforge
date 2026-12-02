@@ -1,5 +1,9 @@
-import { type JoinUpper, type SplitWords, splitWords } from "@/utils/tokenizer";
-import { convertInput } from "@/utils/transform";
+import {
+	type JoinUpper,
+	type SplitWords,
+	splitWords,
+} from "../utils/tokenizer";
+import { convertInput } from "../utils/transform";
 
 /**
  * Converts a string to UPPER_SNAKE_CASE format at the type level.

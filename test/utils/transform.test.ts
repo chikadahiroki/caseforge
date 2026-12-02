@@ -46,6 +46,20 @@ describe("transform", () => {
 			expect(result).toEqual({ USERS: [{ USERID: "1" }, { USERID: "2" }] });
 		});
 
+		it("preserves string elements in arrays", () => {
+			const input = { redirectUris: ["https://example.com/callback"] };
+			const result = transformObject(input, toUpper);
+			expect(result).toEqual({
+				REDIRECTURIS: ["https://example.com/callback"],
+			});
+		});
+
+		it("transforms objects in nested arrays", () => {
+			const input = { groups: [[{ userId: "1" }, "user_id"]] };
+			const result = transformObject(input, toUpper);
+			expect(result).toEqual({ GROUPS: [[{ USERID: "1" }, "user_id"]] });
+		});
+
 		it("preserves built-in objects", () => {
 			const date = new Date();
 			const input = { date };

@@ -2,8 +2,8 @@ import {
 	type JoinPascal,
 	type SplitWords,
 	splitWords,
-} from "@/utils/tokenizer";
-import { convertInput } from "@/utils/transform";
+} from "../utils/tokenizer";
+import { convertInput } from "../utils/transform";
 
 /**
  * Converts a string to PascalCase format at the type level.

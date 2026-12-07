@@ -9,7 +9,9 @@ import { convertInput } from "../utils/transform";
  * Converts a string to UPPER_SNAKE_CASE format at the type level.
  * @example "userName" -> "USER_NAME"
  */
-export type UpperCase<S extends string> = JoinUpper<SplitWords<S>>;
+export type UpperCase<S extends string> = string extends S
+	? string
+	: JoinUpper<SplitWords<S>>;
 
 /**
  * Converts all object keys to UPPER_SNAKE_CASE format at the type level.

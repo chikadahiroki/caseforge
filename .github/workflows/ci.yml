@@ -27,7 +27,7 @@ jobs:
         run: bunx @biomejs/biome check src
 
       - name: Type check
-        run: bun x tsc --noEmit
+        run: bun x tsc -p test
 
       - name: Run tests
         run: bun test

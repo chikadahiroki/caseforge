@@ -1,4 +1,4 @@
-import { describe, expect, it } from "bun:test";
+import { describe, expect, expectTypeOf, it } from "bun:test";
 import { toSnakeCase } from "../../src/core/toSnakeCase";
 
 describe("toSnakeCase", () => {
@@ -37,6 +37,16 @@ describe("toSnakeCase", () => {
 	});
 
 	describe("object conversion", () => {
+		it("keeps the index signature of Record<string, T>", () => {
+			const input: Record<string, string | string[] | undefined> = {
+				user_id: "1",
+			};
+			const result = toSnakeCase(input);
+			expectTypeOf(result).toEqualTypeOf<
+				Record<string, string | string[] | undefined>
+			>();
+		});
+
 		it("converts object keys to snake_case", () => {
 			const input = { userId: 1, userName: "John" };
 			const result = toSnakeCase(input);

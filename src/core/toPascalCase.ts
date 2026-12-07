@@ -9,7 +9,9 @@ import { convertInput } from "../utils/transform";
  * Converts a string to PascalCase format at the type level.
  * @example "user_name" -> "UserName"
  */
-export type PascalCase<S extends string> = JoinPascal<SplitWords<S>>;
+export type PascalCase<S extends string> = string extends S
+	? string
+	: JoinPascal<SplitWords<S>>;
 
 /**
  * Converts all object keys to PascalCase format at the type level.

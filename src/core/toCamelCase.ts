@@ -9,7 +9,9 @@ import { convertInput } from "../utils/transform";
  * Converts a string to camelCase format at the type level.
  * @example "user_name" -> "userName"
  */
-export type CamelCase<S extends string> = JoinCamel<SplitWords<S>>;
+export type CamelCase<S extends string> = string extends S
+	? string
+	: JoinCamel<SplitWords<S>>;
 
 /**
  * Converts all object keys to camelCase format at the type level.

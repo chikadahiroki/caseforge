@@ -1,4 +1,4 @@
-import { describe, expect, it } from "bun:test";
+import { describe, expect, expectTypeOf, it } from "bun:test";
 import { toPascalCase } from "../../src/core/toPascalCase";
 
 describe("toPascalCase", () => {
@@ -37,6 +37,16 @@ describe("toPascalCase", () => {
 	});
 
 	describe("object conversion", () => {
+		it("keeps the index signature of Record<string, T>", () => {
+			const input: Record<string, string | string[] | undefined> = {
+				user_id: "1",
+			};
+			const result = toPascalCase(input);
+			expectTypeOf(result).toEqualTypeOf<
+				Record<string, string | string[] | undefined>
+			>();
+		});
+
 		it("converts object keys to PascalCase", () => {
 			const input = { userId: 1, userName: "John" };
 			const result = toPascalCase(input);

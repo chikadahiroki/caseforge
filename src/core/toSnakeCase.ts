@@ -9,7 +9,9 @@ import { convertInput } from "../utils/transform";
  * Converts a string to snake_case format at the type level.
  * @example "userName" -> "user_name"
  */
-export type SnakeCase<S extends string> = JoinSnake<SplitWords<S>>;
+export type SnakeCase<S extends string> = string extends S
+	? string
+	: JoinSnake<SplitWords<S>>;
 
 /**
  * Converts all object keys to snake_case format at the type level.

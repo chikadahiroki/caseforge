@@ -1,4 +1,4 @@
-import { describe, expect, it } from "bun:test";
+import { describe, expect, expectTypeOf, it } from "bun:test";
 import { toUpperCase } from "../../src/core/toUpperCase";
 
 describe("toUpperCase", () => {
@@ -37,6 +37,16 @@ describe("toUpperCase", () => {
 	});
 
 	describe("object conversion", () => {
+		it("keeps the index signature of Record<string, T>", () => {
+			const input: Record<string, string | string[] | undefined> = {
+				user_id: "1",
+			};
+			const result = toUpperCase(input);
+			expectTypeOf(result).toEqualTypeOf<
+				Record<string, string | string[] | undefined>
+			>();
+		});
+
 		it("converts object keys to UPPER_SNAKE_CASE", () => {
 			const input = { userId: 1, userName: "John" };
 			const result = toUpperCase(input);

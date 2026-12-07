@@ -1,4 +1,4 @@
-import { describe, expect, it } from "bun:test";
+import { describe, expect, expectTypeOf, it } from "bun:test";
 import { toCamelCase } from "../../src/core/toCamelCase";
 
 describe("toCamelCase", () => {
@@ -37,6 +37,16 @@ describe("toCamelCase", () => {
 	});
 
 	describe("object conversion", () => {
+		it("keeps the index signature of Record<string, T>", () => {
+			const input: Record<string, string | string[] | undefined> = {
+				user_id: "1",
+			};
+			const result = toCamelCase(input);
+			expectTypeOf(result).toEqualTypeOf<
+				Record<string, string | string[] | undefined>
+			>();
+		});
+
 		it("converts object keys to camelCase", () => {
 			const input = { user_id: 1, user_name: "John" };
 			const result = toCamelCase(input);

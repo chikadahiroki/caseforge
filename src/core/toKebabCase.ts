@@ -9,7 +9,9 @@ import { convertInput } from "../utils/transform";
  * Converts a string to kebab-case format at the type level.
  * @example "userName" -> "user-name"
  */
-export type KebabCase<S extends string> = JoinKebab<SplitWords<S>>;
+export type KebabCase<S extends string> = string extends S
+	? string
+	: JoinKebab<SplitWords<S>>;
 
 /**
  * Converts all object keys to kebab-case format at the type level.

@@ -31,7 +31,7 @@
 	],
 	"scripts": {
 		"build": "bunx tsc --emitDeclarationOnly && bun build src/index.ts --outdir dist --target node --minify",
-		"check": "bunx @biomejs/biome check --write && bun x tsc --noEmit",
+		"check": "bunx @biomejs/biome check --write && bun x tsc -p test",
 		"release:patch:auto": "npm version patch && git push && git push --tags && gh release create v$(node -p 'require(\"./package.json\").version') --generate-notes",
 		"release:minor:auto": "npm version minor && git push && git push --tags && gh release create v$(node -p 'require(\"./package.json\").version') --generate-notes",
 		"release:major:auto": "npm version major && git push && git push --tags && gh release create v$(node -p 'require(\"./package.json\").version') --generate-notes"
